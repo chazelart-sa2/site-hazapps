@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a3a6b" />
+  <meta name="description" content="Répondre à l’invitation — Clément & Mélanie, 10 ans de mariage." />
+  <title>Répondre à l’invitation — Clément & Mélanie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    if (sessionStorage.getItem("cm10-access") !== "1") {
+      document.documentElement.classList.add("is-locked");
+    }
+  </script>
+</head>
+<body class="page-rsvp">
+  <script src="js/gate.js"></script>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="page-header">
+    <a class="back-link" href="index.html">← Retour</a>
+    <p class="hero-eyebrow">Clément &amp; Mélanie</p>
+    <h1 class="page-title">Répondre à l’invitation</h1>
+    <p class="page-subtitle">Dites-nous si vous serez des nôtres le 3&nbsp;juillet&nbsp;2027.</p>
+  </header>
+
+  <main class="rsvp-main">
+    <form class="rsvp-form" id="rsvp-form" novalidate>
+      <fieldset class="rsvp-choices">
+        <legend class="sr-only">Votre réponse</legend>
+
+        <label class="choice-card">
+          <input type="radio" name="response" value="present" required />
+          <span class="choice-content">
+            <span class="choice-title">Nous serons là</span>
+            <span class="choice-desc">Présents pour célébrer avec vous</span>
+          </span>
+        </label>
+
+        <label class="choice-card">
+          <input type="radio" name="response" value="present_sleep" />
+          <span class="choice-content">
+            <span class="choice-title">Nous serons là et nous voudrions dormir sur place</span>
+            <span class="choice-desc">Présents + nuitée souhaitée</span>
+          </span>
+        </label>
+
+        <label class="choice-card">
+          <input type="radio" name="response" value="absent" />
+          <span class="choice-content">
+            <span class="choice-title">Nous ne serons pas là</span>
+            <span class="choice-desc">Vous nous manquerez</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <div class="guests-block">
+        <div class="guests-header">
+          <h2 class="guests-title">Qui vient&nbsp;?</h2>
+          <p class="guests-hint">Ajoutez le prénom de chaque membre de la famille.</p>
+        </div>
+
+        <div class="guests-list" id="guests-list">
+          <div class="guest-row">
+            <label class="sr-only" for="guest-0">Prénom 1</label>
+            <input
+              type="text"
+              id="guest-0"
+              name="guests[]"
+              class="guest-input"
+              placeholder="Prénom"
+              autocomplete="given-name"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-add" id="btn-add-guest" aria-label="Ajouter un prénom">
+          <span aria-hidden="true">+</span>
+          Ajouter un membre
+        </button>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="btn btn-primary btn-block" id="btn-submit">
+        Envoyer ma réponse
+      </button>
+    </form>
+
+    <div class="rsvp-success" id="rsvp-success" hidden>
+      <div class="success-card">
+        <p class="success-icon" aria-hidden="true">✦</p>
+        <h2>Merci&nbsp;!</h2>
+        <p id="success-message">Votre réponse a bien été enregistrée.</p>
+        <a class="btn btn-secondary" href="index.html">Retour à l’accueil</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Clément &amp; Mélanie · 10&nbsp;ans de mariage</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/rsvp.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a3a6b" />
+  <meta name="description" content="Qui est présent — Clément & Mélanie, 10 ans de mariage." />
+  <title>Qui est présent — Clément & Mélanie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    if (sessionStorage.getItem("cm10-access") !== "1") {
+      document.documentElement.classList.add("is-locked");
+    }
+  </script>
+</head>
+<body class="page-presents">
+  <script src="js/gate.js"></script>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="page-header">
+    <a class="back-link" href="index.html">← Retour</a>
+    <p class="hero-eyebrow">Clément &amp; Mélanie</p>
+    <h1 class="page-title">Qui est présent&nbsp;?</h1>
+    <p class="page-subtitle">Les réponses à l’invitation, une personne par enregistrement.</p>
+  </header>
+
+  <main class="presents-main">
+    <div class="presents-counts" id="presents-counts"></div>
+    <p class="presents-status" id="presents-status">Chargement des réponses…</p>
+    <div class="presents-groups" id="presents-groups"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Clément &amp; Mélanie · 10&nbsp;ans de mariage</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/presents.js"></script>
+</body>
+</html>

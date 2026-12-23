@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a3a6b" />
+  <meta name="description" content="Clément & Mélanie — 10 ans de mariage. Et si on revivait ce moment 10 ans après ?" />
+  <title>Clément & Mélanie — 10 ans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    if (sessionStorage.getItem("cm10-access") !== "1") {
+      document.documentElement.classList.add("is-locked");
+    }
+  </script>
+</head>
+<body>
+  <script src="js/gate.js"></script>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="hero-eyebrow">Clément &amp; Mélanie</p>
+    <h1 class="hero-title">Et si on revivait ce moment<br />10&nbsp;ans après&nbsp;?</h1>
+    <p class="hero-date">3 juillet 2027 · 16h00</p>
+  </header>
+
+  <main>
+    <section class="countdown-section" aria-labelledby="countdown-heading">
+      <h2 id="countdown-heading" class="sr-only">Compte à rebours</h2>
+      <div class="countdown" id="countdown" role="timer" aria-live="polite">
+        <div class="countdown-unit">
+          <span class="countdown-value" data-unit="days">00</span>
+          <span class="countdown-label">Jours</span>
+        </div>
+        <div class="countdown-sep" aria-hidden="true">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-value" data-unit="hours">00</span>
+          <span class="countdown-label">Heures</span>
+        </div>
+        <div class="countdown-sep" aria-hidden="true">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-value" data-unit="minutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-sep" aria-hidden="true">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-value" data-unit="seconds">00</span>
+          <span class="countdown-label">Secondes</span>
+        </div>
+      </div>
+      <p class="countdown-done" id="countdown-done" hidden>C’est le grand jour&nbsp;!</p>
+    </section>
+
+    <section class="actions" aria-label="Actions">
+      <button type="button" class="btn btn-primary" id="btn-news">
+        <span class="btn-icon" aria-hidden="true">✉</span>
+        Avoir des news
+      </button>
+      <a class="btn btn-secondary" href="rsvp.html">
+        <span class="btn-icon" aria-hidden="true">✦</span>
+        Répondre à l’invitation
+      </a>
+      <a class="btn btn-secondary" href="presents.html">
+        <span class="btn-icon" aria-hidden="true">◎</span>
+        Qui est présent
+      </a>
+    </section>
+
+    <section class="news-preview" id="news-preview" aria-labelledby="news-preview-heading">
+      <h2 id="news-preview-heading" class="section-title">Les cartes du mois</h2>
+      <p class="section-hint">Une nouvelle enveloppe se débloque chaque <strong>20 du mois</strong>.</p>
+      <ul class="news-grid" id="news-grid"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Clément &amp; Mélanie · 10&nbsp;ans de mariage</p>
+  </footer>
+
+  <!-- Overlay enveloppe -->
+  <div class="overlay" id="news-overlay" hidden>
+    <div class="overlay-backdrop" data-close-overlay></div>
+    <div class="overlay-panel" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <button type="button" class="overlay-close" data-close-overlay aria-label="Fermer">×</button>
+      <h2 id="overlay-title" class="overlay-title">Carte du mois</h2>
+      <p class="overlay-hint" id="overlay-hint">Glissez vers le haut sur le rabat pour ouvrir l’enveloppe</p>
+
+      <div class="envelope-stage" id="envelope-stage">
+        <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+
+        <div class="letter" id="letter" aria-live="polite">
+          <div class="letter-fold">
+            <div class="letter-inner">
+              <p class="letter-month" id="letter-month"></p>
+              <h3 class="letter-title" id="letter-title"></h3>
+              <p class="letter-body" id="letter-body"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="envelope" id="envelope" tabindex="0" aria-label="Enveloppe à ouvrir">
+          <div class="envelope-body">
+            <div class="envelope-pattern" aria-hidden="true"></div>
+          </div>
+          <div class="envelope-flap" id="envelope-flap">
+            <div class="flap-handle" id="flap-handle" aria-hidden="true">
+              <span class="flap-chevron">⌃</span>
+            </div>
+            <div class="flap-seal" aria-hidden="true">C&amp;M</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="envelope-nav" id="envelope-nav">
+        <button type="button" class="btn btn-ghost" id="btn-prev-news" disabled>← Précédente</button>
+        <button type="button" class="btn btn-ghost" id="btn-next-news" disabled>Suivante →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/news-data.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/envelope.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
